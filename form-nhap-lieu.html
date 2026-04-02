@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhập Dữ Liệu Sách</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8 px-4">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">NHẬP DỮ LIỆU SÁCH</h1>
+            <p class="text-gray-600">Vui lòng điền đầy đủ thông tin bên dưới</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <form id="submitForm" class="p-8 space-y-6">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-indigo-500">
+                        📋 Thông Tin Người Gửi
+                    </h2>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Nguồn nhận <span class="text-red-500">*</span>
+                        </label>
+                        <select id="nguonnhan" name="nguonnhan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition bg-white">
+                            <option value="">-- Chọn nguồn nhận --</option>
+                            <option value="Sinh Viên BK">Sinh Viên BK</option>
+                            <option value="Sinh Viên Khác">Sinh Viên Khác</option>
+                        </select>
+                        <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Đợt thu <span class="text-red-500">*</span>
+                        </label>
+                        <select id="dotthu" name="dotthu" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition bg-white">
+                            <option value="">-- Chọn đợt thu --</option>
+                            <option value="Đợt 1">Đợt 1</option>
+                            <option value="Đợt 2">Đợt 2</option>
+                            <option value="Đợt 3">Đợt 3</option>
+                            <option value="Đợt 4">Đợt 4</option>
+                        </select>
+                        <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Khu vực <span class="text-red-500">*</span>
+                        </label>
+                        <select id="khuvuc" name="khuvuc" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition bg-white">
+                            <option value="">-- Chọn khu vực --</option>
+                            <option value="Khu A(AH.AG)">Khu A(AH.AG)</option>
+                            <option value="Khu B">Khu B</option>
+                            <option value="VP 106 H6">VP 106 H6</option>
+                        </select>
+                        <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Họ và tên <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="hoten" name="hoten" placeholder="Nhập họ và tên" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                MSSV <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="mssv" name="mssv" maxlength="7" placeholder="VD: 2401XXX" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Số điện thoại <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="sdt" name="sdt" maxlength="10" placeholder="Nhập đủ 10 số" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                CTXH <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="ctxh" name="ctxh" placeholder="0" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-green-500">
+                        🎁 Quà Tặng
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Sen đá <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="senda" name="senda" placeholder="0" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Móc khóa <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="mockhoa" name="mockhoa" placeholder="0" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-purple-500">
+                        📚 Số Lượng Sách
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Sách ngày hội <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="sachngayhoi" name="sachngayhoi" placeholder="0" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Sách khác <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="sachkhac" name="sachkhac" placeholder="0" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                            <span class="error-message text-red-500 text-sm mt-1 hidden"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-yellow-500">
+                        📝 Ghi Chú
+                    </h2>
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Ghi chú thêm (Không bắt buộc)
+                        </label>
+                        <textarea id="ghichu" name="ghichu" rows="3" placeholder="Nhập ghi chú nếu có..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"></textarea>
+                    </div>
+                </div>
+
+                <div id="successMessage" class="hidden bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                    <p class="text-green-800 font-medium">✓ Gửi dữ liệu thành công!</p>
+                    <p class="text-green-700 text-sm">Cảm ơn bạn đã gửi thông tin.</p>
+                </div>
+
+                <div id="errorGeneralMessage" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                    <p class="text-red-800 font-medium">✗ Lỗi khi gửi dữ liệu</p>
+                    <p class="text-red-700 text-sm" id="errorText"></p>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" id="submitBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center justify-center gap-2">
+                        <span id="submitBtnText">📤 Gửi Dữ Liệu</span>
+                        <span id="loadingSpinner" class="hidden animate-spin">⏳</span>
+                    </button>
+                    <button type="reset" id="resetBtn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-6 rounded-lg transition duration-200 ease-in-out">
+                        🔄 Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="text-center mt-6 text-gray-600 text-sm">
+            <p>Form nhập dữ liệu • Vui lòng điền chính xác thông tin</p>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = "https://script.google.com/macros/s/AKfycbzi4ISA2XBmRwls-Jo9DUclpxBC1h3vCFMh-1rt3WAlaTzGMP75Cfl4Uhp9xY6smyfZlg/exec";
+
+        const form = document.getElementById('submitForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('successMessage');
+        const errorGeneralMessage = document.getElementById('errorGeneralMessage');
+        const errorText = document.getElementById('errorText');
+
+        const requiredFields = [
+            'nguonnhan', 'dotthu', 'khuvuc', 'hoten', 'mssv', 'sdt', 
+            'ctxh', 'senda', 'mockhoa', 'sachngayhoi', 'sachkhac'
+        ];
+
+        function validateForm() {
+            let isValid = true;
+            
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.add('hidden');
+            });
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                
+                if (value === '') {
+                    isValid = false;
+                    const errorMsg = field.parentElement.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.textContent = '⚠️ Vui lòng điền trường này';
+                        errorMsg.classList.remove('hidden');
+                    }
+                    field.classList.add('border-red-500', 'bg-red-50');
+                } else {
+                    field.classList.remove('border-red-500', 'bg-red-50');
+                }
+            });
+
+            const mssvField = document.getElementById('mssv');
+            const mssvValue = mssvField.value.trim();
+            if (mssvValue !== '' && mssvValue.length !== 7) {
+                isValid = false;
+                const errorMsg = mssvField.parentElement.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.textContent = '⚠️ MSSV phải có đúng 7 ký tự';
+                    errorMsg.classList.remove('hidden');
+                }
+                mssvField.classList.add('border-red-500', 'bg-red-50');
+            }
+
+            const sdtField = document.getElementById('sdt');
+            const sdtValue = sdtField.value.trim();
+            if (sdtValue !== '' && !/^\d{10}$/.test(sdtValue)) {
+                isValid = false;
+                const errorMsg = sdtField.parentElement.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.textContent = '⚠️ Số điện thoại phải có đúng 10 số';
+                    errorMsg.classList.remove('hidden');
+                }
+                sdtField.classList.add('border-red-500', 'bg-red-50');
+            }
+
+            return isValid;
+        }
+
+        function getFormData() {
+            return {
+                nguonnhan: document.getElementById('nguonnhan').value.trim(),
+                dotthu: document.getElementById('dotthu').value.trim(),
+                khuvuc: document.getElementById('khuvuc').value.trim(),
+                hoten: document.getElementById('hoten').value.trim(),
+                mssv: document.getElementById('mssv').value.trim(),
+                sdt: document.getElementById('sdt').value.trim(),
+                ctxh: document.getElementById('ctxh').value || '0',
+                senda: document.getElementById('senda').value || '0',
+                mockhoa: document.getElementById('mockhoa').value || '0',
+                sachngayhoi: document.getElementById('sachngayhoi').value || '0',
+                sachkhac: document.getElementById('sachkhac').value || '0',
+                ghichu: document.getElementById('ghichu').value.trim()
+            };
+        }
+
+        function resetFormUI() {
+            form.reset();
+            successMessage.classList.add('hidden');
+            errorGeneralMessage.classList.add('hidden');
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.add('hidden');
+            });
+            document.querySelectorAll('input, textarea, select').forEach(field => {
+                field.classList.remove('border-red-500', 'bg-red-50');
+            });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtnText.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            errorGeneralMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+
+            try {
+                const formData = getFormData();
+                const urlEncodedData = new URLSearchParams(formData).toString();
+
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: urlEncodedData,
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    }
+                });
+
+                if (response.ok) {
+                    successMessage.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        resetFormUI();
+                        successMessage.classList.add('hidden');
+                    }, 3000);
+                } else {
+                    throw new Error('Lỗi server: ' + response.statusText);
+                }
+            } catch (error) {
+                errorText.textContent = error.message || 'Không thể kết nối đến server. Vui lòng thử lại.';
+                errorGeneralMessage.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.classList.remove('hidden');
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            setTimeout(resetFormUI, 0);
+        });
+
+        requiredFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            field.addEventListener('input', () => {
+                if (field.value.trim() !== '') {
+                    field.classList.remove('border-red-500', 'bg-red-50');
+                    const errorMsg = field.parentElement.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.classList.add('hidden');
+                    }
+                }
+            });
+            
+            // Xử lý riêng sự kiện change cho các thẻ select để tắt báo lỗi mượt hơn
+            if (field.tagName === 'SELECT') {
+                field.addEventListener('change', () => {
+                    if (field.value.trim() !== '') {
+                        field.classList.remove('border-red-500', 'bg-red-50');
+                        const errorMsg = field.parentElement.querySelector('.error-message');
+                        if (errorMsg) {
+                            errorMsg.classList.add('hidden');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
